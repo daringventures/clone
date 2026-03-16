@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home</title>
+  <meta name="description" content="Defining the future of venture.">
+  <meta property="og:title" content="Home">
+  <meta property="og:description" content="Defining the future of venture.">
+  <link rel="icon" href="https://cdn.prod.website-files.com/613cc63039123e8fdddbcfc4/6152792bee5c6424818185d2_acrew-favicon-min.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== Z-INDEX SCALE (matches original Webflow site) =====
+     *  0  base flow, fund-card decorations, beliefs blur
+     *  1  .hero-home, .fund-card (section stacking)
+     *  2  .blur-bg (decorative backdrop), .fund_header/.fund_content
+     *  3  .circle-blur (ambient glows)
+     *  4  .glass-orb, .orbit-ring, .accent-dot, .dot-pattern
+     *  5  .hero-content (content wrapper)
+     * 10  .site-header
+     * 15  .nav-overlay
+     */
+
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      font-size: 20px;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #191919;
+      background: #F6F5EF;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ===== TYPOGRAPHY ===== */
+    .font-heading {
+      font-family: 'Playfair Display', 'Georgia', 'Times New Roman', serif;
+    }
+
+    /* ===== LAYOUT ===== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2.5rem;
+    }
+
+    .container.is--bleed {
+      max-width: 100%;
+      padding: 0;
+    }
+
+    .container.is--center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ===== HEADER ===== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      padding: 1.5rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.3s ease;
+    }
+
+    .site-header .logo svg {
+      width: 100px;
+      height: 24px;
+      color: #F6F5EF;
+    }
+
+    .hamburger {
+      cursor: pointer;
+      color: #F6F5EF;
+      display: flex;
+      align-items: center;
+    }
+
+    .hamburger svg {
+      width: 32px;
+      height: 24px;
+    }
+
+    /* ===== NAV OVERLAY ===== */
+    .nav-overlay {
+      position: fixed;
+      inset: 0;
+      background: #191919;
+      z-index: 15;
+      display: none;
+      opacity: 0;
+      flex-direction: column;
+      padding: 2.5rem;
+      transition: opacity 0.4s ease;
+    }
+
+    .nav-overlay.is--open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .nav-overlay .close-btn {
+      align-self: flex-end;
+      cursor: pointer;
+      color: #F6F5EF;
+      margin-bottom: 3rem;
+    }
+
+    .nav-overlay .close-btn svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .nav-overlay .nav-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      flex: 1;
+    }
+
+    .nav-overlay .nav-menu a {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      font-weight: 400;
+      color: #F6F5EF;
+      padding: 0.5rem 0;
+      text-transform: capitalize;
+      transition: background 0.2s ease;
+      padding: 1rem 1.5rem;
+      border-radius: 0.5rem;
+    }
+
+    .nav-overlay .nav-menu a:hover {
+      background: rgba(246, 245, 239, 0.08);
+    }
+
+    .nav-overlay-footer {
+      margin-top: auto;
+    }
+
+    .nav-overlay-footer .social-links {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .nav-overlay-footer .social-links a {
+      color: #F6F5EF;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .nav-overlay-footer .contact-btn {
+      display: inline-block;
+      background: #1BDDAE;
+      color: #191919;
+      padding: 0.7rem 2rem;
+      border-radius: 60px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    /* ===== HERO ===== */
+    .hero-home {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0a2e24 0%, #0f3d30 25%, #145a44 50%, #1a6b52 75%, #0f3d30 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-home .blur-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Ambient glow blurs */
+    .circle-blur {
+      position: absolute;
+      z-index: 3;
+      border-radius: 50%;
+      filter: blur(80px);
+    }
+
+    .circle-blur._01 {
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(27, 221, 174, 0.3) 0%, rgba(27, 221, 174, 0.1) 40%, transparent 70%);
+      top: -150px;
+      left: -150px;
+    }
+
+    .circle-blur._02 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(27, 221, 174, 0.15) 0%, transparent 70%);
+      bottom: -100px;
+      left: 10%;
+    }
+
+    .circle-blur._03 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(27, 221, 174, 0.2) 0%, rgba(100, 230, 190, 0.08) 40%, transparent 70%);
+      top: -50px;
+      right: -100px;
+    }
+
+    /* Glass orb effects */
+    .glass-orb {
+      position: absolute;
+      z-index: 4;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    /* Large orb - bottom left */
+    .glass-orb._01 {
+      width: 380px;
+      height: 380px;
+      bottom: -60px;
+      left: -80px;
+      background: radial-gradient(circle at 35% 35%,
+        rgba(204, 248, 240, 0.2) 0%,
+        rgba(27, 221, 174, 0.15) 30%,
+        rgba(27, 221, 174, 0.08) 50%,
+        rgba(10, 60, 45, 0.3) 70%,
+        transparent 100%);
+      border: 1px solid rgba(27, 221, 174, 0.15);
+      box-shadow:
+        inset 0 0 60px rgba(27, 221, 174, 0.1),
+        inset -20px -20px 40px rgba(10, 46, 36, 0.3),
+        0 0 80px rgba(27, 221, 174, 0.08);
+    }
+
+    .glass-orb._01::before {
+      content: '';
+      position: absolute;
+      inset: 30px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 40%,
+        rgba(204, 248, 240, 0.25) 0%,
+        rgba(27, 221, 174, 0.12) 40%,
+        rgba(10, 60, 45, 0.2) 70%,
+        transparent 100%);
+      border: 1px solid rgba(27, 221, 174, 0.12);
+    }
+
+    .glass-orb._01::after {
+      content: '';
+      position: absolute;
+      inset: 80px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 45% 40%,
+        rgba(27, 221, 174, 0.35) 0%,
+        rgba(27, 221, 174, 0.15) 50%,
+        transparent 100%);
+    }
+
+    /* Medium orb - top right area */
+    .glass-orb._02 {
+      width: 250px;
+      height: 250px;
+      top: -60px;
+      right: 15%;
+      background: radial-gradient(circle at 40% 35%,
+        rgba(204, 248, 240, 0.18) 0%,
+        rgba(27, 221, 174, 0.1) 40%,
+        rgba(10, 60, 45, 0.15) 70%,
+        transparent 100%);
+      border: 1px solid rgba(27, 221, 174, 0.1);
+      box-shadow: inset 0 0 40px rgba(27, 221, 174, 0.06);
+    }
+
+    /* Small orb - top center-right */
+    .glass-orb._03 {
+      width: 120px;
+      height: 120px;
+      top: 8%;
+      right: 30%;
+      background: radial-gradient(circle at 35% 30%,
+        rgba(204, 248, 240, 0.3) 0%,
+        rgba(27, 221, 174, 0.12) 50%,
+        transparent 100%);
+      border: 1px solid rgba(204, 248, 240, 0.12);
+    }
+
+    /* Orbital rings */
+    .orbit-ring {
+      position: absolute;
+      z-index: 4;
+      border-radius: 50%;
+      border: 1px solid rgba(27, 221, 174, 0.15);
+      pointer-events: none;
+    }
+
+    .orbit-ring._01 {
+      width: 500px;
+      height: 500px;
+      bottom: -120px;
+      left: -140px;
+    }
+
+    .orbit-ring._02 {
+      width: 600px;
+      height: 600px;
+      bottom: -170px;
+      left: -190px;
+    }
+
+    /* Small accent dots (yellow) */
+    .accent-dot {
+      position: absolute;
+      z-index: 4;
+      border-radius: 50%;
+      background: #FFDD87;
+      pointer-events: none;
+    }
+
+    .accent-dot._01 {
+      width: 14px;
+      height: 14px;
+      top: 12%;
+      left: 22%;
+    }
+
+    .accent-dot._02 {
+      width: 10px;
+      height: 10px;
+      top: 55%;
+      left: 18%;
+    }
+
+    /* Dot patterns */
+    .dot-pattern {
+      position: absolute;
+      z-index: 4;
+      display: grid;
+      gap: 12px;
+      opacity: 0.3;
+    }
+
+    .dot-pattern._01 {
+      grid-template-columns: repeat(7, 8px);
+      grid-template-rows: repeat(7, 8px);
+      top: 10%;
+      right: 5%;
+    }
+
+    .dot-pattern._02 {
+      grid-template-columns: repeat(5, 8px);
+      grid-template-rows: repeat(5, 8px);
+      bottom: 25%;
+      right: 12%;
+    }
+
+    .dot-pattern .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(27, 221, 174, 0.5);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      padding: 0 2.5rem;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .hero_h1 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 6.5rem;
+      line-height: 1.08;
+      color: #F6F5EF;
+      letter-spacing: -0.02em;
+    }
+
+    /* ===== SECTION UTILITY ===== */
+    .section {
+      padding: 6rem 0;
+    }
+
+    .section.is--flush-top {
+      padding-top: 0;
+    }
+
+    /* ===== EYEBROW ===== */
+    .p--eyebrow {
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #1BDDAE;
+      margin-bottom: 1.5rem;
+    }
+
+    .p--eyebrow.is--yellow {
+      color: #D4A843;
+    }
+
+    /* ===== SECTION HEADER ===== */
+    .c_header {
+      margin-bottom: 3rem;
+    }
+
+    .c_header.is--flush-bottom {
+      margin-bottom: 1.5rem;
+    }
+
+    .c_header.is--tight-bottom {
+      margin-bottom: 2rem;
+    }
+
+    .c-header_h {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 3.6rem;
+      line-height: 1.15;
+      color: #191919;
+    }
+
+    /* ===== BELIEFS ===== */
+    .beliefs-funds {
+      position: relative;
+      background: #F6F5EF;
+    }
+
+    .beliefs-funds .blur-bg {
+      position: absolute;
+      z-index: 0;
+      top: 0;
+      right: -100px;
+      width: 400px;
+      height: 400px;
+      pointer-events: none;
+    }
+
+    .beliefs-funds .circle-blur._02 {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, rgba(27, 221, 174, 0.12) 0%, transparent 70%);
+      filter: blur(60px);
+      top: auto;
+      right: auto;
+      bottom: auto;
+    }
+
+    .beliefs {
+      list-style: none;
+    }
+
+    .beliefs_item {
+      border-bottom: 1px solid rgba(25, 25, 25, 0.12);
+      padding: 1.8rem 0;
+    }
+
+    .beliefs_item:first-child {
+      border-top: 1px solid rgba(25, 25, 25, 0.12);
+    }
+
+    .beliefs_header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      gap: 2rem;
+    }
+
+    .belief_title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-style: normal;
+      font-size: 1.5rem;
+      line-height: 1.35;
+      flex: 1;
+    }
+
+    .belief_ui {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      border-radius: 50%;
+      background: #1BDDAE;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+
+    .belief-ui_bar {
+      position: absolute;
+      width: 16px;
+      height: 2px;
+      background: #191919;
+      transition: transform 0.3s ease;
+    }
+
+    .belief-ui_bar.is--bar-2 {
+      transform: rotate(90deg);
+    }
+
+    .beliefs_item.is--open .belief-ui_bar.is--bar-2 {
+      transform: rotate(0deg);
+    }
+
+    .belief_content--wrapper {
+      overflow: hidden;
+      height: 0;
+      transition: height 0.4s ease;
+    }
+
+    .belief_content {
+      padding-top: 1.2rem;
+      padding-bottom: 0.5rem;
+      max-width: 80%;
+    }
+
+    .belief_content p {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: #191919;
+      margin-bottom: 1rem;
+    }
+
+    .belief_commitment {
+      margin-top: 0.5rem;
+    }
+
+    .belief_commitment .paragraph-4 {
+      font-size: 0.8rem;
+      line-height: 1.7;
+      color: rgba(25, 25, 25, 0.7);
+    }
+
+    /* ===== TEAM SECTION ===== */
+    .team {
+      background: #F6F5EF;
+    }
+
+    .img--wide {
+      width: 100%;
+      margin-top: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .img--wide img {
+      width: 100%;
+      height: auto;
+    }
+
+    .break--mobile {
+      display: none;
+    }
+
+    .content {
+      max-width: 520px;
+      margin-left: auto;
+      margin-bottom: 2rem;
+    }
+
+    .content .p--eyebrow {
+      color: #191919;
+      font-size: 0.65rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .p--separator {
+      margin: 0 0.15rem;
+    }
+
+    .p--separator.is--teal {
+      color: #1BDDAE;
+    }
+
+    .p--separator.is--light-tan {
+      color: #D4A843;
+    }
+
+    .content p {
+      font-size: 0.85rem;
+      line-height: 1.7;
+    }
+
+    .c_cta {
+      text-align: center;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .button {
+      display: inline-block;
+      background: #1BDDAE;
+      color: #191919;
+      padding: 0.85rem 2.5rem;
+      border-radius: 60px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      transition: background 0.3s ease, transform 0.2s ease;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      max-width: 600px;
+      text-align: center;
+    }
+
+    .button:hover {
+      background: #15c99d;
+      transform: translateY(-1px);
+    }
+
+    /* ===== FUNDS ===== */
+    .funds-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .fund-card {
+      border-radius: 20px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .fund_header,
+    .fund_content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .fund-card.is--light-teal {
+      background: #CCF8F0;
+    }
+
+    .fund-card.is--yellow {
+      background: #FFDD87;
+    }
+
+    /* Decorative half-circle on fund cards */
+    .fund-card-decoration {
+      position: absolute;
+      z-index: 0;
+      right: -30px;
+      top: 10px;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    .fund-card.is--light-teal .fund-card-decoration {
+      background: radial-gradient(circle at center,
+        transparent 30%,
+        rgba(27, 221, 174, 0.3) 31%,
+        rgba(27, 221, 174, 0.3) 35%,
+        transparent 36%,
+        transparent 45%,
+        rgba(27, 221, 174, 0.2) 46%,
+        rgba(27, 221, 174, 0.2) 50%,
+        transparent 51%,
+        transparent 60%,
+        rgba(27, 221, 174, 0.15) 61%,
+        rgba(27, 221, 174, 0.15) 65%,
+        transparent 66%);
+    }
+
+    .fund-card.is--yellow .fund-card-decoration {
+      background: radial-gradient(circle at center,
+        transparent 30%,
+        rgba(212, 168, 67, 0.3) 31%,
+        rgba(212, 168, 67, 0.3) 35%,
+        transparent 36%,
+        transparent 45%,
+        rgba(212, 168, 67, 0.2) 46%,
+        rgba(212, 168, 67, 0.2) 50%,
+        transparent 51%,
+        transparent 60%,
+        rgba(212, 168, 67, 0.15) 61%,
+        rgba(212, 168, 67, 0.15) 65%,
+        transparent 66%);
+    }
+
+    .fund-card-dots {
+      position: absolute;
+      z-index: 0;
+      right: 20px;
+      top: 30px;
+      display: grid;
+      grid-template-columns: repeat(5, 8px);
+      gap: 8px;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .fund-card.is--light-teal .fund-card-dots .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #1BDDAE;
+    }
+
+    .fund-card.is--yellow .fund-card-dots .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #D4A843;
+    }
+
+    .fund_header h3 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .highlight-container {
+      display: inline-block;
+      background: #1BDDAE;
+      padding: 0.3rem 0.9rem;
+      border-radius: 30px;
+      margin-bottom: 0.8rem;
+    }
+
+    .highlight-container.gold {
+      background: #D4A843;
+    }
+
+    .highlight-text {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .fund_header p {
+      font-size: 0.75rem;
+      line-height: 1.6;
+      color: rgba(25, 25, 25, 0.7);
+    }
+
+    .fund_content .p--eyebrow {
+      color: #191919;
+      font-size: 0.6rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .fund_content p {
+      font-size: 0.8rem;
+      line-height: 1.7;
+    }
+
+    /* ===== COMPANIES ===== */
+    .companies {
+      background: #F6F5EF;
+    }
+
+    .companies-logowall {
+      margin-bottom: 2rem;
+    }
+
+    .companies-logowall_list {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1rem;
+      list-style: none;
+    }
+
+    .companies-logowall_item {
+      aspect-ratio: 1.3;
+      background-size: 70%;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-color: #fff;
+      border-radius: 16px;
+      border: 1px solid rgba(25, 25, 25, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    /* hover handled in animation section after .is--visible */
+
+    /* ===== FOOTER ===== */
+    .site-footer {
+      background: #191919;
+      color: #F6F5EF;
+      padding: 3rem 0 2rem;
+    }
+
+    .footer_contacts {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(246, 245, 239, 0.15);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .social-links a {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #F6F5EF;
+      transition: opacity 0.2s;
+    }
+
+    .social-links a:hover {
+      opacity: 0.7;
+    }
+
+    .site-footer .button {
+      max-width: none;
+      width: auto;
+      padding: 0.7rem 2rem;
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-bottom: 3rem;
+    }
+
+    .footer-nav a {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 5rem;
+      line-height: 1.05;
+      color: #F6F5EF;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      transition: opacity 0.2s;
+      display: block;
+    }
+
+    .footer-nav a:hover {
+      opacity: 0.7;
+    }
+
+    .colophon {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(246, 245, 239, 0.15);
+    }
+
+    .colophon_p {
+      font-size: 0.55rem;
+      color: rgba(246, 245, 239, 0.5);
+      letter-spacing: 0.05em;
+    }
+
+    .colophon_p a {
+      color: rgba(246, 245, 239, 0.5);
+      transition: color 0.2s;
+    }
+
+    .colophon_p a:hover {
+      color: #F6F5EF;
+    }
+
+    /* ===== ANIMATIONS (GSAP-driven — CSS just sets initial states) ===== */
+
+    /* Initial hidden states — GSAP animates FROM these */
+    .hero_h1 { opacity: 0; }
+    .glass-orb { opacity: 0; will-change: transform; }
+    .dot-pattern { opacity: 0; }
+    .accent-dot { opacity: 0; }
+    .orbit-ring { opacity: 0; will-change: transform; }
+    .hero-home .circle-blur { will-change: transform; }
+
+    /* Post-animation hover states */
+    .companies-logowall_item {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .companies-logowall_item:hover {
+      transform: translateY(-2px) !important;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    .footer-nav a { transition: opacity 0.2s ease; }
+    .footer-nav a:hover { opacity: 0.7 !important; }
+
+    /* ===== RESPONSIVE ===== */
+    @media screen and (max-width: 991px) {
+      html { font-size: 18px; }
+
+      .hero_h1 {
+        font-size: 4.5rem;
+      }
+
+      .funds-list {
+        grid-template-columns: 1fr;
+      }
+
+      .companies-logowall_list {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .footer-nav a {
+        font-size: 3rem;
+      }
+
+      .content {
+        max-width: 100%;
+        margin-left: 0;
+      }
+
+      .nav-overlay .nav-menu a {
+        font-size: 3rem;
+      }
+    }
+
+    @media screen and (max-width: 767px) {
+      .hero_h1 {
+        font-size: 3rem;
+      }
+
+      .belief_title {
+        font-size: 1.2rem;
+      }
+
+      .c-header_h {
+        font-size: 2.4rem;
+      }
+
+      .break--desktop {
+        display: none;
+      }
+
+      .break--mobile {
+        display: block;
+      }
+
+      .footer_contacts {
+        flex-direction: column;
+        gap: 1.5rem;
+        align-items: flex-start;
+      }
+
+      .colophon {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: flex-start;
+      }
+
+      .footer-nav a {
+        font-size: 2.2rem;
+      }
+
+      .companies-logowall_list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-overlay .nav-menu a {
+        font-size: 2rem;
+      }
+    }
+
+    @media screen and (max-width: 479px) {
+      html { font-size: 16px; }
+
+      .hero_h1 {
+        font-size: 2.5rem;
+      }
+
+      .container {
+        padding: 0 1.25rem;
+      }
+
+      .site-header {
+        padding: 1.25rem;
+      }
+
+      .glass-orb._01 {
+        width: 200px;
+        height: 200px;
+        bottom: -40px;
+        left: -60px;
+      }
+
+      .orbit-ring._01 { width: 280px; height: 280px; }
+      .orbit-ring._02 { width: 340px; height: 340px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="logo">
+      <svg fill="none" height="24" width="100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M26.19 10.311a6.312 6.312 0 0 0 0 8.731 5.82 5.82 0 0 0 4.253 1.787c2.394 0 4.318-1.384 5.26-3.507l3.138.812a9.02 9.02 0 0 1-8.398 5.765 8.79 8.79 0 0 1-6.545-2.734 9.027 9.027 0 0 1-2.648-6.506 9.21 9.21 0 0 1 2.689-6.494 9.222 9.222 0 0 1 6.489-2.71c1.82-.013 3.6.54 5.092 1.584a8.987 8.987 0 0 1 3.306 4.18l-3.138.812a5.748 5.748 0 0 0-7.122-3.251 5.752 5.752 0 0 0-2.392 1.531zm46.418 2.94a6.49 6.49 0 0 1 .035 2.666H57.8c.403 2.999 2.832 4.954 5.836 4.954a6.718 6.718 0 0 0 5.33-2.529l3 .777a8.037 8.037 0 0 1-3.406 3.471 9.9 9.9 0 0 1-4.924 1.317 8.867 8.867 0 0 1-6.513-2.698 9.005 9.005 0 0 1-2.665-6.541 9.21 9.21 0 0 1 2.689-6.495 9.222 9.222 0 0 1 6.489-2.71 8.51 8.51 0 0 1 5.9 2.261 8.858 8.858 0 0 1 3.072 5.518zm-3.271.035a5.723 5.723 0 0 0-1.924-3.44 5.985 5.985 0 0 0-7.692.036 5.367 5.367 0 0 0-1.921 3.404zM96.594 5.77 92.88 21.11l-3.506-15.34h-4.757l-3.53 15.304L77.38 5.77h-3.41l4.707 17.868h4.857l3.506-15.51 3.477 15.51h4.824l4.689-17.868zM8.716.007l8.216 23.63h3.689L12.405.007zM45.28 8.76V5.76h-3.374v17.868h3.374v-8.875c0-1.687.562-3.295 1.45-4.18 1.177-1.194 2.648-1.685 5.063-1.685h1.886V5.752c-4.454-.153-6.043.311-8.399 2.998zM3.933 16.035A3.935 3.935 0 0 0 .299 18.46a3.928 3.928 0 0 0 2.867 5.36 3.935 3.935 0 0 0 4.7-3.856 3.93 3.93 0 0 0-3.933-3.93zm3-7.99a2.831 2.831 0 0 0-2.778 3.379 2.828 2.828 0 0 0 3.86 2.06A2.83 2.83 0 0 0 9.76 10.87a2.827 2.827 0 0 0-2.827-2.825z" fill="currentColor"/>
+      </svg>
+    </div>
+    <div class="hamburger" id="menuOpen">
+      <svg fill="none" height="24" viewBox="0 0 32 24" width="32" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="currentColor" stroke-width="2">
+          <path d="m0 1h32"></path>
+          <path d="m0 12h32"></path>
+          <path d="m0 23h32"></path>
+        </g>
+      </svg>
+    </div>
+  </header>
+
+  <!-- ===== NAV OVERLAY ===== -->
+  <div class="nav-overlay" id="navOverlay">
+    <div class="close-btn" id="menuClose">
+      <svg fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="currentColor" stroke-width="2">
+          <path d="m1 23 22-22"></path>
+          <path d="m1 1 22 22"></path>
+        </g>
+      </svg>
+    </div>
+    <nav class="nav-menu">
+      <a href="#team">Team</a>
+      <a href="#companies">Companies</a>
+      <a href="#perspectives">perspectives</a>
+    </nav>
+    <div class="nav-overlay-footer">
+      <div class="social-links">
+        <a href="https://www.linkedin.com/company/acrew-capital/" target="_blank">LINKEDIN</a>
+        <a href="https://twitter.com/acrewcapital" target="_blank">X</a>
+        <a href="https://medium.com/acrew-capital" target="_blank">Medium</a>
+      </div>
+      <a href="mailto:hello@acrewcapital.com" class="contact-btn">Contact us</a>
+    </div>
+  </div>
+
+  <!-- ===== PAGE ===== -->
+  <div class="page">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero-home">
+      <div class="blur-bg">
+        <!-- Ambient glows -->
+        <div class="circle-blur _01"></div>
+        <div class="circle-blur _02"></div>
+        <div class="circle-blur _03"></div>
+        <!-- Glass orbs -->
+        <div class="glass-orb _01"></div>
+        <div class="glass-orb _02"></div>
+        <div class="glass-orb _03"></div>
+        <!-- Orbital rings -->
+        <div class="orbit-ring _01"></div>
+        <div class="orbit-ring _02"></div>
+        <!-- Yellow accent dots -->
+        <div class="accent-dot _01"></div>
+        <div class="accent-dot _02"></div>
+        <!-- Dot grid patterns -->
+        <div class="dot-pattern _01" id="dotPattern1"></div>
+        <div class="dot-pattern _02" id="dotPattern2"></div>
+      </div>
+      <div class="hero-content">
+        <h1 class="hero_h1">Redefining the<br>future of venture</h1>
+      </div>
+    </section>
+
+    <!-- ===== BELIEFS ===== -->
+    <section class="beliefs-funds">
+      <div id="Our-Beliefs" class="section">
+        <div class="container">
+          <div class="p--eyebrow is--yellow">Our beliefs</div>
+          <div class="beliefs" role="list">
+
+            <div class="beliefs_item" role="listitem">
+              <header class="beliefs_header" onclick="toggleBelief(this)">
+                <h3 class="belief_title">Decisions should be made with depth of conviction.</h3>
+                <div class="belief_ui">
+                  <div class="belief-ui_bar"></div>
+                  <div class="belief-ui_bar is--bar-2"></div>
+                </div>
+              </header>
+              <div class="belief_content--wrapper">
+                <div class="belief_content">
+                  <p>Depth of thought and conviction should drive investment decisions — not trends or reactionary responses. And decisions should be long term commitments because most of the greatest companies are built through endurance.</p>
+                  <div class="belief_commitment">
+                    <p class="paragraph-4">Our commitment: Our intense thesis orientation means we show up prepared. We know your space and the people in it — and we are ready to make a decision, only taking your time for things that actually matter. We will decide to partner with you out of our own conviction and will make a commitment to be by your side throughout the founder journey.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="beliefs_item" role="listitem">
+              <header class="beliefs_header" onclick="toggleBelief(this)">
+                <h3 class="belief_title">Emotional intelligence is a technical skill.</h3>
+                <div class="belief_ui">
+                  <div class="belief-ui_bar"></div>
+                  <div class="belief-ui_bar is--bar-2"></div>
+                </div>
+              </header>
+              <div class="belief_content--wrapper">
+                <div class="belief_content">
+                  <p>As work and life increasingly blend, emotional intelligence is a critical skill — and it's one that we believe can be developed.</p>
+                  <div class="belief_commitment">
+                    <p class="paragraph-4">We'll invest in the ongoing development of ourselves to be the best possible partners. And we'll support you in doing the same - we know the founder journey is full of ups and downs, compromises and tradeoffs. We'll invest in your development to help you weather the storms, be a more impactful leader and to be more balanced in your life.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="beliefs_item" role="listitem">
+              <header class="beliefs_header" onclick="toggleBelief(this)">
+                <h3 class="belief_title">The best vantage comes from multiple angles.</h3>
+                <div class="belief_ui">
+                  <div class="belief-ui_bar"></div>
+                  <div class="belief-ui_bar is--bar-2"></div>
+                </div>
+              </header>
+              <div class="belief_content--wrapper">
+                <div class="belief_content">
+                  <p>The best ideas emerge when teams bring not just different skillsets, but different lived experiences, to the table. That kind of dimensional thinking makes companies more resilient, strategic, and clear-eyed, opening up the aperture for greater opportunity and to serve a larger population.</p>
+                  <div class="belief_commitment">
+                    <p class="paragraph-4">Our commitment: Our team is multigenerational and multidisciplinary, with lived context across sectors and cycles. We'll bring these experiences and perspectives to help you build a company that deeply understands what you are building and who you are building for.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="beliefs_item" role="listitem">
+              <header class="beliefs_header" onclick="toggleBelief(this)">
+                <h3 class="belief_title">The long game is the only one we play.</h3>
+                <div class="belief_ui">
+                  <div class="belief-ui_bar"></div>
+                  <div class="belief-ui_bar is--bar-2"></div>
+                </div>
+              </header>
+              <div class="belief_content--wrapper">
+                <div class="belief_content">
+                  <p>We believe long-term trust leads to better decision-making. Our team has been together for years, and we bring that same staying power to the companies we back. We're not chasing short-term signals.We show up early, stay in the trenches, and help you navigate the long arc of building something meaningful.</p>
+                  <div class="belief_commitment">
+                    <p class="paragraph-4">Our Commitment: We operate with patience, trust, and a long term partnership orientation, because that's how the most important things get built.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TEAM ===== -->
+    <section class="team" id="team">
+      <div class="section">
+        <div class="container">
+          <div class="c_header is--flush-bottom fade-in">
+            <div class="p--eyebrow">Our team</div>
+            <h2 class="c-header_h">Meet our crew</h2>
+          </div>
+        </div>
+        <div class="container is--bleed">
+          <div class="img--wide scale-in">
+            <img src="https://cdn.prod.website-files.com/613cc63039123e8fdddbcfc4/696fd8fbe0d9464d6ead098b_Team%20Collage%20(Jan%202026).jpg" loading="lazy" width="1280" alt="Acrew Capital Team" class="break--desktop">
+            <img src="https://cdn.prod.website-files.com/613cc63039123e8fdddbcfc4/696fd8fbe0d9464d6ead098b_Team%20Collage%20(Jan%202026).jpg" loading="lazy" width="767" alt="Acrew Capital Team" class="break--mobile">
+          </div>
+        </div>
+        <div class="container">
+          <div class="content fade-in">
+            <div class="content_header">
+              <div class="p--eyebrow">Acrew<br><span class="p--separator is--teal">\</span> a'kroo <span class="p--separator is--teal">\</span> Noun</div>
+            </div>
+            <p>The name that we chose for ourselves reflects our commitment to do things differently. At Acrew, we play VC as a team sport. When you work with us, you have access to our whole team. Our crew is your crew. And we're committed to helping you build out the best team possible.&nbsp;</p>
+          </div>
+          <div class="c_cta fade-in">
+            <a href="#team" class="button">Learn more</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== FUNDS ===== -->
+      <div class="section is--flush-top">
+        <div class="container">
+          <div class="c_header is--tight-bottom fade-in">
+            <div class="p--eyebrow is--yellow">Our funds</div>
+            <h2 class="c-header_h">How we invest</h2>
+          </div>
+          <div class="funds-list">
+            <div class="fund-card is--light-teal fade-in">
+              <div class="fund-card-decoration"></div>
+              <div class="fund-card-dots" id="fundDots1"></div>
+              <div class="fund_header">
+                <h3 class="fund_heading font-heading" style="font-style:italic;">Early</h3>
+                <div class="highlight-container">
+                  <div class="highlight-text">Seed - Series A</div>
+                </div>
+                <p>Check size $1-15 MM<br>Lead / Co-Lead</p>
+              </div>
+              <div class="fund_content">
+                <div class="content_header">
+                  <div class="p--eyebrow">EARLY<br><span class="p--separator is--teal">\</span> UR-lee <span class="p--separator is--teal">\</span> Noun</div>
+                </div>
+                <p>Our Early Fund is dedicated to companies at the earliest stages. We believe early stage partnerships should be a commitment for the long term. The road to building a leading company is lengthy and we'll walk it with you.</p>
+              </div>
+            </div>
+            <div class="fund-card is--yellow fade-in">
+              <div class="fund-card-decoration"></div>
+              <div class="fund-card-dots" id="fundDots2"></div>
+              <div class="fund_header">
+                <h3 class="fund_heading font-heading" style="font-style:italic;">Inflection</h3>
+                <div class="highlight-container gold">
+                  <div class="highlight-text">Growth Stage / Series B+</div>
+                </div>
+                <p>Check size $10-20 MM</p>
+              </div>
+              <div class="fund_content">
+                <div class="content_header">
+                  <div class="p--eyebrow">INFLECTION<br><span class="p--separator is--light-tan">\</span> in-FLEK-shun <span class="p--separator is--light-tan">\</span> Noun</div>
+                </div>
+                <p>Our Inflection Fund is dedicated to companies at the moment their growth curve begins to steepen. With meaningful capital and partnership, we support teams as they expand operations, reach more customers, and build durable market leadership.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COMPANIES ===== -->
+    <section class="companies" id="companies">
+      <div class="section">
+        <div class="container">
+          <header class="c_header fade-in">
+            <div class="p--eyebrow">Our Companies</div>
+            <h2 class="c-header_h">Spotlights</h2>
+          </header>
+          <div class="companies-logowall fade-in">
+            <div class="companies-logowall_list" role="list">
+              <div role="listitem" class="companies-logowall_item" style="background-image:url('https://cdn.prod.website-files.com/613d4917540d8f04e2a52466/637577f1b83af5143ee61819_Bilt.jpg')"></div>
+              <div role="listitem" class="companies-logowall_item" style="background-image:url('https://cdn.prod.website-files.com/613d4917540d8f04e2a52466/615c92ed4b199b6333436ca8_cato-networks-min.png')"></div>
+              <div role="listitem" class="companies-logowall_item" style="background-image:url('https://cdn.prod.website-files.com/613d4917540d8f04e2a52466/69052a3cc12f2d16ebbebddc_chime.png')"></div>
+              <div role="listitem" class="companies-logowall_item" style="background-image:url('https://cdn.prod.website-files.com/613d4917540d8f04e2a52466/6446bdd2b663b5571cef4e8c_Clara.jpg')"></div>
+              <div role="listitem" class="companies-logowall_item" style="background-image:url('https://cdn.prod.website-files.com/613d4917540d8f04e2a52466/615c937c073d2abac3754800_discord-min.png')"></div>
+              <div role="listitem" class="companies-logowall_item" style="background-image:url('https://cdn.prod.website-files.com/613d4917540d8f04e2a52466/68d45ed87a510d2131b3a0a3_Ditto.jpg')"></div>
+              <div role="listitem" class="companies-logowall_item" style="background-image:url('https://cdn.prod.website-files.com/613d4917540d8f04e2a52466/615c9404d972a2067b3eb7c3_gusto-min.png')"></div>
+              <div role="listitem" class="companies-logowall_item" style="background-image:url('https://cdn.prod.website-files.com/613d4917540d8f04e2a52466/683ba10c9006a799b073b14f_Invisible%20Technologies-%20final.jpg')"></div>
+              <div role="listitem" class="companies-logowall_item" style="background-image:url('https://cdn.prod.website-files.com/613d4917540d8f04e2a52466/6905122034c8e7c08f4e8e19_Protect.ai.jpg')"></div>
+              <div role="listitem" class="companies-logowall_item" style="background-image:url('https://cdn.prod.website-files.com/613d4917540d8f04e2a52466/63498df737a1f2d2543f9912_Vanta.jpg')"></div>
+            </div>
+          </div>
+          <div class="c_cta fade-in">
+            <a href="#companies" class="button">Learn more</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer_contacts">
+          <div class="social-links">
+            <a href="https://www.linkedin.com/company/acrew-capital/" target="_blank">LINKEDIN</a>
+            <a href="https://twitter.com/acrewcapital" target="_blank">X</a>
+            <a href="https://medium.com/acrew-capital" target="_blank">Medium</a>
+          </div>
+          <div>
+            <a href="mailto:hello@acrewcapital.com" class="button">Contact us</a>
+          </div>
+        </div>
+        <nav class="footer-nav">
+          <a href="#team">Team</a>
+          <a href="#companies">Companies</a>
+          <a href="#perspectives" id="perspectives">perspectives</a>
+        </nav>
+        <div class="colophon">
+          <div class="colophon_p"></div>
+          <div class="colophon_p">Copyright &copy; 2026 Acrew Capital All Rights Reserved</div>
+          <div class="colophon_p"><a href="#">Privacy Policy</a></div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- GSAP + ScrollTrigger CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // ===== DOT PATTERNS =====
+    function createDots(id, cols, rows) {
+      var c = document.getElementById(id);
+      if (!c) return;
+      c.style.gridTemplateColumns = 'repeat(' + cols + ', 8px)';
+      c.style.gridTemplateRows = 'repeat(' + rows + ', 8px)';
+      for (var i = 0; i < cols * rows; i++) {
+        var d = document.createElement('div');
+        d.className = 'dot';
+        c.appendChild(d);
+      }
+    }
+    createDots('dotPattern1', 7, 7);
+    createDots('dotPattern2', 5, 5);
+    createDots('fundDots1', 5, 5);
+    createDots('fundDots2', 5, 5);
+
+    // ===== BELIEFS ACCORDION =====
+    function toggleBelief(header) {
+      var item = header.parentElement;
+      var wrapper = item.querySelector('.belief_content--wrapper');
+      var content = wrapper.querySelector('.belief_content');
+      var isOpen = item.classList.contains('is--open');
+
+      document.querySelectorAll('.beliefs_item').forEach(function(el) {
+        el.classList.remove('is--open');
+        el.querySelector('.belief_content--wrapper').style.height = '0px';
+      });
+
+      if (!isOpen) {
+        item.classList.add('is--open');
+        wrapper.style.height = content.scrollHeight + 'px';
+      }
+    }
+
+    // ===== NAVIGATION OVERLAY =====
+    document.getElementById('menuOpen').addEventListener('click', function() {
+      var overlay = document.getElementById('navOverlay');
+      overlay.style.display = 'flex';
+      gsap.to(overlay, { opacity: 1, duration: 0.4, ease: 'power2.out' });
+      overlay.classList.add('is--open');
+    });
+
+    document.getElementById('menuClose').addEventListener('click', function() {
+      var overlay = document.getElementById('navOverlay');
+      gsap.to(overlay, {
+        opacity: 0, duration: 0.35, ease: 'power2.in',
+        onComplete: function() {
+          overlay.style.display = 'none';
+          overlay.classList.remove('is--open');
+        }
+      });
+    });
+
+    document.querySelectorAll('.nav-overlay .nav-menu a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        document.getElementById('menuClose').click();
+      });
+    });
+
+    // ===== HERO INTRO TIMELINE =====
+    var heroTL = gsap.timeline({ defaults: { ease: 'power2.out' } });
+
+    heroTL
+      // Glass orbs scale in with stagger
+      .from('.glass-orb._01', { scale: 0.5, opacity: 0, duration: 1.2 }, 0.1)
+      .from('.glass-orb._02', { scale: 0.5, opacity: 0, duration: 1.0 }, 0.3)
+      .from('.glass-orb._03', { scale: 0.6, opacity: 0, duration: 0.8 }, 0.5)
+      // Orbit rings draw in
+      .from('.orbit-ring', { scale: 0.7, opacity: 0, duration: 1.2, stagger: 0.15 }, 0.4)
+      // Dot patterns fade in
+      .to('.dot-pattern', { opacity: 0.3, duration: 1.0 }, 0.7)
+      // Accent dots pop in with overshoot
+      .from('.accent-dot', { scale: 0, opacity: 0, duration: 0.5, stagger: 0.15, ease: 'back.out(2)' }, 0.9)
+      // Hero heading fades up + scales
+      .from('.hero_h1', { y: 50, scale: 0.96, opacity: 0, duration: 1.4, ease: 'power3.out' }, 0.3);
+
+    // ===== HERO PARALLAX (scrub-linked to scroll) =====
+    gsap.utils.toArray('.glass-orb').forEach(function(orb, i) {
+      gsap.to(orb, {
+        y: (i + 1) * 60,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.hero-home',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true
+        }
+      });
+    });
+
+    gsap.utils.toArray('.orbit-ring').forEach(function(ring, i) {
+      gsap.to(ring, {
+        y: (i + 1) * 30,
+        scale: 1.03,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.hero-home',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true
+        }
+      });
+    });
+
+    gsap.utils.toArray('.hero-home .circle-blur').forEach(function(blur, i) {
+      gsap.to(blur, {
+        y: (i + 1) * 20,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.hero-home',
+          start: 'top top',
+          end: 'bottom top',
+          scrub: true
+        }
+      });
+    });
+
+    // ===== SECTION REVEALS =====
+
+    // Generic .fade-in elements
+    gsap.utils.toArray('.fade-in').forEach(function(el) {
+      gsap.from(el, {
+        y: 30,
+        opacity: 0,
+        scale: 0.97,
+        duration: 0.8,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 85%',
+          toggleActions: 'play none none none'
+        }
+      });
+    });
+
+    // .scale-in elements (team image)
+    gsap.utils.toArray('.scale-in').forEach(function(el) {
+      gsap.from(el, {
+        scale: 0.92,
+        opacity: 0,
+        duration: 1.0,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 85%',
+          toggleActions: 'play none none none'
+        }
+      });
+    });
+
+    // Beliefs items — batch stagger
+    ScrollTrigger.batch('.beliefs_item', {
+      start: 'top 88%',
+      onEnter: function(batch) {
+        gsap.from(batch, {
+          y: 25,
+          opacity: 0,
+          duration: 0.6,
+          stagger: 0.12,
+          ease: 'power2.out'
+        });
+      },
+      once: true
+    });
+
+    // Company logo tiles — batch stagger
+    ScrollTrigger.batch('.companies-logowall_item', {
+      start: 'top 90%',
+      onEnter: function(batch) {
+        gsap.from(batch, {
+          y: 20,
+          opacity: 0,
+          scale: 0.94,
+          duration: 0.5,
+          stagger: 0.06,
+          ease: 'power2.out'
+        });
+      },
+      once: true
+    });
+
+    // Fund cards — batch stagger
+    ScrollTrigger.batch('.fund-card', {
+      start: 'top 85%',
+      onEnter: function(batch) {
+        gsap.from(batch, {
+          y: 40,
+          opacity: 0,
+          scale: 0.96,
+          duration: 0.8,
+          stagger: 0.2,
+          ease: 'power2.out'
+        });
+      },
+      once: true
+    });
+
+    // Footer nav links — stagger slide up
+    ScrollTrigger.batch('.footer-nav a', {
+      start: 'top 92%',
+      onEnter: function(batch) {
+        gsap.from(batch, {
+          y: 50,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.12,
+          ease: 'power3.out'
+        });
+      },
+      once: true
+    });
+
+    // ===== HEADER SCROLL BEHAVIOR =====
+    ScrollTrigger.create({
+      trigger: '.hero-home',
+      start: 'bottom 100px',
+      onEnter: function() {
+        gsap.to('.site-header', { background: '#191919', duration: 0.3 });
+      },
+      onLeaveBack: function() {
+        gsap.to('.site-header', { background: 'transparent', duration: 0.3 });
+      }
+    });
+  </script>
+
+</body>
+</html>
