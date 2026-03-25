@@ -48,10 +48,12 @@
       font-display: swap;
     }
 
-    /* ===== Z-INDEX SCALE =====
+    /* ===== Z-INDEX SCALE (see LAYOUT-STATE.md for full registry) =====
      *  0  .beliefs-funds .blur-bg (decorative backdrop)
-     *  1  .hero-home, .fund-card (section / card base)
-     *  2  .hero-home .blur-bg, .fund_header/.fund_content (blur container, card content)
+     *  1  .hero-home (sticky, pinned at top — content scrolls over it)
+     *  1  .fund-card (card base)
+     *  2  .beliefs-funds, .team, .companies, .site-footer (content sections, cover hero)
+     *  2  .hero-home .blur-bg, .fund_header/.fund_content
      *  3  .circle-blur (ambient glow effects)
      *  4  .circle-orbit (concentric ring outlines)
      *  5  .hero-intro (hero text, above all hero decoration)
@@ -75,7 +77,7 @@
 
     html {
       font-size: 20px;
-      scroll-behavior: smooth;
+      /* scroll-behavior handled by Lenis — do NOT set scroll-behavior: smooth */
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
@@ -85,7 +87,7 @@
       color: var(--acrew-black);
       background: var(--light-tan);
       line-height: 1.6;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -128,14 +130,13 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      transition: background 0.3s ease, color 0.3s ease;
+      /* No CSS transition — GSAP handles background/color via ScrollTrigger callback */
     }
 
     .site-header .logo svg {
       width: 100px;
       height: 24px;
       color: var(--light-tan);
-      transition: color 0.3s ease;
     }
 
     .hamburger {
@@ -143,7 +144,6 @@
       color: var(--light-tan);
       display: flex;
       align-items: center;
-      transition: color 0.3s ease;
     }
 
     .hamburger svg {
@@ -208,7 +208,8 @@
 
     /* ===== HERO ===== */
     .hero-home {
-      position: relative;
+      position: sticky;
+      top: 0;
       z-index: 1;
       min-height: 100vh;
       background-color: var(--acrew-black);
@@ -216,7 +217,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
+      /* overflow: visible — glow bleeds out, body overflow-x: clip handles scrollbar */
     }
 
     .hero-intro {
@@ -368,7 +369,9 @@
     /* ===== BELIEFS ===== */
     .beliefs-funds {
       position: relative;
+      z-index: 2;
       background: var(--light-tan);
+      min-height: 100vh;
     }
 
     .beliefs-funds > .blur-bg {
@@ -392,23 +395,14 @@
 
     .beliefs {
       list-style: none;
+      position: relative;
     }
 
     .beliefs_item {
-      border-bottom: 1px solid rgba(25, 25, 25, 0.12);
-      padding: 1.8rem 0;
-    }
-
-    .beliefs_item:first-child {
-      border-top: 1px solid rgba(25, 25, 25, 0.12);
-    }
-
-    .beliefs_header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      gap: 2rem;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
     }
 
     .belief_title {
@@ -416,42 +410,6 @@
       font-weight: 400;
       font-size: 1.5rem;
       line-height: 1.35;
-      flex: 1;
-    }
-
-    .belief_ui {
-      width: 36px;
-      height: 36px;
-      min-width: 36px;
-      border-radius: 50%;
-      background: var(--teal);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      transition: transform 0.3s ease;
-    }
-
-    .belief-ui_bar {
-      position: absolute;
-      width: 16px;
-      height: 2px;
-      background: var(--acrew-black);
-      transition: transform 0.3s ease;
-    }
-
-    .belief-ui_bar.is--bar-2 {
-      transform: rotate(90deg);
-    }
-
-    .beliefs_item.is--open .belief-ui_bar.is--bar-2 {
-      transform: rotate(0deg);
-    }
-
-    .belief_content--wrapper {
-      overflow: hidden;
-      height: 0;
-      transition: height 0.4s ease;
     }
 
     .belief_content {
@@ -479,6 +437,8 @@
 
     /* ===== TEAM SECTION ===== */
     .team {
+      position: relative;
+      z-index: 2;
       background: var(--light-tan);
     }
 
@@ -634,6 +594,8 @@
 
     /* ===== COMPANIES ===== */
     .companies {
+      position: relative;
+      z-index: 2;
       background: var(--light-tan);
     }
 
@@ -656,11 +618,10 @@
       background-color: #fff;
       border-radius: 999rem;
       border: 1px solid rgba(25, 25, 25, 0.08);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      transition: box-shadow 0.25s ease;
     }
 
     .companies-logowall_item:hover {
-      transform: translateY(-2px);
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
     }
 
@@ -670,6 +631,7 @@
       color: var(--acrew-black);
       padding: 3rem 0 2rem;
       position: relative;
+      z-index: 2;
       overflow: hidden;
     }
 
@@ -768,6 +730,7 @@
     }
 
     /* ===== ANIMATIONS (CSS initial hidden states for GSAP reveals) ===== */
+    .invisible { visibility: hidden; opacity: 0; }
     .hero_h1 { opacity: 0; }
     .logo-intro { opacity: 1; }
 
@@ -950,73 +913,41 @@
           <div class="beliefs" role="list">
 
             <div class="beliefs_item" role="listitem">
-              <header class="beliefs_header" onclick="toggleBelief(this)">
-                <h3 class="belief_title">Decisions should be made with depth of conviction.</h3>
-                <div class="belief_ui">
-                  <div class="belief-ui_bar"></div>
-                  <div class="belief-ui_bar is--bar-2"></div>
-                </div>
-              </header>
-              <div class="belief_content--wrapper">
-                <div class="belief_content">
-                  <p>Depth of thought and conviction should drive investment decisions — not trends or reactionary responses. And decisions should be long term commitments because most of the greatest companies are built through endurance.</p>
-                  <div class="belief_commitment">
-                    <p class="paragraph-4">Our commitment: Our intense thesis orientation means we show up prepared. We know your space and the people in it — and we are ready to make a decision, only taking your time for things that actually matter. We will decide to partner with you out of our own conviction and will make a commitment to be by your side throughout the founder journey.</p>
-                  </div>
+              <h3 class="belief_title">Decisions should be made with depth of conviction.</h3>
+              <div class="belief_content">
+                <p>Depth of thought and conviction should drive investment decisions — not trends or reactionary responses. And decisions should be long term commitments because most of the greatest companies are built through endurance.</p>
+                <div class="belief_commitment">
+                  <p class="paragraph-4">Our commitment: Our intense thesis orientation means we show up prepared. We know your space and the people in it — and we are ready to make a decision, only taking your time for things that actually matter. We will decide to partner with you out of our own conviction and will make a commitment to be by your side throughout the founder journey.</p>
                 </div>
               </div>
             </div>
 
             <div class="beliefs_item" role="listitem">
-              <header class="beliefs_header" onclick="toggleBelief(this)">
-                <h3 class="belief_title">Emotional intelligence is a technical skill.</h3>
-                <div class="belief_ui">
-                  <div class="belief-ui_bar"></div>
-                  <div class="belief-ui_bar is--bar-2"></div>
-                </div>
-              </header>
-              <div class="belief_content--wrapper">
-                <div class="belief_content">
-                  <p>As work and life increasingly blend, emotional intelligence is a critical skill — and it's one that we believe can be developed.</p>
-                  <div class="belief_commitment">
-                    <p class="paragraph-4">We'll invest in the ongoing development of ourselves to be the best possible partners. And we'll support you in doing the same - we know the founder journey is full of ups and downs, compromises and tradeoffs. We'll invest in your development to help you weather the storms, be a more impactful leader and to be more balanced in your life.</p>
-                  </div>
+              <h3 class="belief_title">Emotional intelligence is a technical skill.</h3>
+              <div class="belief_content">
+                <p>As work and life increasingly blend, emotional intelligence is a critical skill — and it's one that we believe can be developed.</p>
+                <div class="belief_commitment">
+                  <p class="paragraph-4">We'll invest in the ongoing development of ourselves to be the best possible partners. And we'll support you in doing the same - we know the founder journey is full of ups and downs, compromises and tradeoffs. We'll invest in your development to help you weather the storms, be a more impactful leader and to be more balanced in your life.</p>
                 </div>
               </div>
             </div>
 
             <div class="beliefs_item" role="listitem">
-              <header class="beliefs_header" onclick="toggleBelief(this)">
-                <h3 class="belief_title">The best vantage comes from multiple angles.</h3>
-                <div class="belief_ui">
-                  <div class="belief-ui_bar"></div>
-                  <div class="belief-ui_bar is--bar-2"></div>
-                </div>
-              </header>
-              <div class="belief_content--wrapper">
-                <div class="belief_content">
-                  <p>The best ideas emerge when teams bring not just different skillsets, but different lived experiences, to the table. That kind of dimensional thinking makes companies more resilient, strategic, and clear-eyed, opening up the aperture for greater opportunity and to serve a larger population.</p>
-                  <div class="belief_commitment">
-                    <p class="paragraph-4">Our commitment: Our team is multigenerational and multidisciplinary, with lived context across sectors and cycles. We'll bring these experiences and perspectives to help you build a company that deeply understands what you are building and who you are building for.</p>
-                  </div>
+              <h3 class="belief_title">The best vantage comes from multiple angles.</h3>
+              <div class="belief_content">
+                <p>The best ideas emerge when teams bring not just different skillsets, but different lived experiences, to the table. That kind of dimensional thinking makes companies more resilient, strategic, and clear-eyed, opening up the aperture for greater opportunity and to serve a larger population.</p>
+                <div class="belief_commitment">
+                  <p class="paragraph-4">Our commitment: Our team is multigenerational and multidisciplinary, with lived context across sectors and cycles. We'll bring these experiences and perspectives to help you build a company that deeply understands what you are building and who you are building for.</p>
                 </div>
               </div>
             </div>
 
             <div class="beliefs_item" role="listitem">
-              <header class="beliefs_header" onclick="toggleBelief(this)">
-                <h3 class="belief_title">The long game is the only one we play.</h3>
-                <div class="belief_ui">
-                  <div class="belief-ui_bar"></div>
-                  <div class="belief-ui_bar is--bar-2"></div>
-                </div>
-              </header>
-              <div class="belief_content--wrapper">
-                <div class="belief_content">
-                  <p>We believe long-term trust leads to better decision-making. Our team has been together for years, and we bring that same staying power to the companies we back. We're not chasing short-term signals. We show up early, stay in the trenches, and help you navigate the long arc of building something meaningful.</p>
-                  <div class="belief_commitment">
-                    <p class="paragraph-4">Our Commitment: We operate with patience, trust, and a long term partnership orientation, because that's how the most important things get built.</p>
-                  </div>
+              <h3 class="belief_title">The long game is the only one we play.</h3>
+              <div class="belief_content">
+                <p>We believe long-term trust leads to better decision-making. Our team has been together for years, and we bring that same staying power to the companies we back. We're not chasing short-term signals. We show up early, stay in the trenches, and help you navigate the long arc of building something meaningful.</p>
+                <div class="belief_commitment">
+                  <p class="paragraph-4">Our Commitment: We operate with patience, trust, and a long term partnership orientation, because that's how the most important things get built.</p>
                 </div>
               </div>
             </div>
@@ -1065,7 +996,7 @@
             <h2 class="c-header_h">How we invest</h2>
           </div>
           <div class="funds-list">
-            <div class="fund-card is--light-teal fade-in">
+            <div class="fund-card is--light-teal invisible">
               <div class="fund_header">
                 <h3 class="fund_heading">Early</h3>
                 <div class="highlight-container">
@@ -1080,7 +1011,7 @@
                 <p>Our Early Fund is dedicated to companies at the earliest stages. We believe early stage partnerships should be a commitment for the long term. The road to building a leading company is lengthy and we'll walk it with you.</p>
               </div>
             </div>
-            <div class="fund-card is--yellow fade-in">
+            <div class="fund-card is--yellow invisible">
               <div class="fund_header">
                 <h3 class="fund_heading">Inflection</h3>
                 <div class="highlight-container gold">
@@ -1110,16 +1041,16 @@
           </header>
           <div class="companies-logowall fade-in">
             <div class="companies-logowall_list" role="list">
-              <div role="listitem" class="companies-logowall_item" style="background-image:url('https://cdn.prod.website-files.com/613d4917540d8f04e2a52466/637577f1b83af5143ee61819_Bilt.jpg')"></div>
-              <div role="listitem" class="companies-logowall_item" style="background-image:url('https://cdn.prod.website-files.com/613d4917540d8f04e2a52466/615c92ed4b199b6333436ca8_cato-networks-min.png')"></div>
-              <div role="listitem" class="companies-logowall_item" style="background-image:url('https://cdn.prod.website-files.com/613d4917540d8f04e2a52466/69052a3cc12f2d16ebbebddc_chime.png')"></div>
-              <div role="listitem" class="companies-logowall_item" style="background-image:url('https://cdn.prod.website-files.com/613d4917540d8f04e2a52466/6446bdd2b663b5571cef4e8c_Clara.jpg')"></div>
-              <div role="listitem" class="companies-logowall_item" style="background-image:url('https://cdn.prod.website-files.com/613d4917540d8f04e2a52466/615c937c073d2abac3754800_discord-min.png')"></div>
-              <div role="listitem" class="companies-logowall_item" style="background-image:url('https://cdn.prod.website-files.com/613d4917540d8f04e2a52466/68d45ed87a510d2131b3a0a3_Ditto.jpg')"></div>
-              <div role="listitem" class="companies-logowall_item" style="background-image:url('https://cdn.prod.website-files.com/613d4917540d8f04e2a52466/615c9404d972a2067b3eb7c3_gusto-min.png')"></div>
-              <div role="listitem" class="companies-logowall_item" style="background-image:url('https://cdn.prod.website-files.com/613d4917540d8f04e2a52466/683ba10c9006a799b073b14f_Invisible%20Technologies-%20final.jpg')"></div>
-              <div role="listitem" class="companies-logowall_item" style="background-image:url('https://cdn.prod.website-files.com/613d4917540d8f04e2a52466/6905122034c8e7c08f4e8e19_Protect.ai.jpg')"></div>
-              <div role="listitem" class="companies-logowall_item" style="background-image:url('https://cdn.prod.website-files.com/613d4917540d8f04e2a52466/63498df737a1f2d2543f9912_Vanta.jpg')"></div>
+              <div role="listitem" class="companies-logowall_item invisible" style="background-image:url('https://cdn.prod.website-files.com/613d4917540d8f04e2a52466/637577f1b83af5143ee61819_Bilt.jpg')"></div>
+              <div role="listitem" class="companies-logowall_item invisible" style="background-image:url('https://cdn.prod.website-files.com/613d4917540d8f04e2a52466/615c92ed4b199b6333436ca8_cato-networks-min.png')"></div>
+              <div role="listitem" class="companies-logowall_item invisible" style="background-image:url('https://cdn.prod.website-files.com/613d4917540d8f04e2a52466/69052a3cc12f2d16ebbebddc_chime.png')"></div>
+              <div role="listitem" class="companies-logowall_item invisible" style="background-image:url('https://cdn.prod.website-files.com/613d4917540d8f04e2a52466/6446bdd2b663b5571cef4e8c_Clara.jpg')"></div>
+              <div role="listitem" class="companies-logowall_item invisible" style="background-image:url('https://cdn.prod.website-files.com/613d4917540d8f04e2a52466/615c937c073d2abac3754800_discord-min.png')"></div>
+              <div role="listitem" class="companies-logowall_item invisible" style="background-image:url('https://cdn.prod.website-files.com/613d4917540d8f04e2a52466/68d45ed87a510d2131b3a0a3_Ditto.jpg')"></div>
+              <div role="listitem" class="companies-logowall_item invisible" style="background-image:url('https://cdn.prod.website-files.com/613d4917540d8f04e2a52466/615c9404d972a2067b3eb7c3_gusto-min.png')"></div>
+              <div role="listitem" class="companies-logowall_item invisible" style="background-image:url('https://cdn.prod.website-files.com/613d4917540d8f04e2a52466/683ba10c9006a799b073b14f_Invisible%20Technologies-%20final.jpg')"></div>
+              <div role="listitem" class="companies-logowall_item invisible" style="background-image:url('https://cdn.prod.website-files.com/613d4917540d8f04e2a52466/6905122034c8e7c08f4e8e19_Protect.ai.jpg')"></div>
+              <div role="listitem" class="companies-logowall_item invisible" style="background-image:url('https://cdn.prod.website-files.com/613d4917540d8f04e2a52466/63498df737a1f2d2543f9912_Vanta.jpg')"></div>
             </div>
           </div>
           <div class="c_cta fade-in">
@@ -1143,9 +1074,9 @@
           </div>
         </div>
         <nav class="nav-menu">
-          <a href="https://www.acrewcapital.com/team" class="nav-menu_item">Team</a>
-          <a href="https://www.acrewcapital.com/companies-archive" class="nav-menu_item">Companies</a>
-          <a href="https://www.acrewcapital.com/perspectives" class="nav-menu_item">perspectives</a>
+          <a href="https://www.acrewcapital.com/team" class="nav-menu_item invisible">Team</a>
+          <a href="https://www.acrewcapital.com/companies-archive" class="nav-menu_item invisible">Companies</a>
+          <a href="https://www.acrewcapital.com/perspectives" class="nav-menu_item invisible">perspectives</a>
         </nav>
         <div class="colophon">
           <div class="colophon_p"></div>
@@ -1162,10 +1093,24 @@
   <!-- GSAP + ScrollTrigger -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <!-- Lenis smooth scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
 
   <script>
     gsap.registerPlugin(ScrollTrigger);
     gsap.defaults({ overwrite: 'auto' });
+
+    // Lenis smooth scroll feeding ScrollTrigger
+    var lenis = new Lenis({ lerp: 0.09 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function(time) { lenis.raf(time * 1000); });
+    gsap.ticker.lagSmoothing(0);
+
+    // Set initial hidden states for scroll-revealed elements (prevents FOUC)
+    gsap.set('.beliefs_item', { autoAlpha: 0, y: 50 });
+    gsap.set('.companies-logowall_item', { autoAlpha: 0, y: 20, scale: 0.94 });
+    gsap.set('.fund-card', { autoAlpha: 0, y: 40, scale: 0.96 });
+    gsap.set('.site-footer .nav-menu_item', { autoAlpha: 0, y: 50 });
 
     // ===== LOTTIE LOGO INTRO =====
     var logoAnim = lottie.loadAnimation({
@@ -1176,52 +1121,81 @@
       path: 'https://cdn.prod.website-files.com/613cc63039123e8fdddbcfc4/661e26ddbc6e4793acf0bb3d_PACT_Acrew_Logo%20Animation_Loading%20Screen.json'
     });
 
-    logoAnim.addEventListener('complete', function() {
+    function revealHero() {
       var introEl = document.getElementById('logoIntro');
+      if (!introEl || introEl.style.display === 'none') return;
       gsap.to(introEl, {
         autoAlpha: 0,
         duration: 0.6,
         ease: 'power2.inOut',
         onComplete: function() {
           introEl.style.display = 'none';
-          // Reveal hero text
-          gsap.to('.hero_h1', { autoAlpha: 1, y: 0, duration: 1.2, ease: 'expo.out' });
-          gsap.from('.hero_h1', { y: 50, duration: 1.2, ease: 'expo.out' });
+          gsap.fromTo('.hero_h1', { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 1.2, ease: 'expo.out',
+            onComplete: function() {
+              // Create scrub AFTER entrance — avoids overwrite conflict
+              gsap.to('.hero_h1', {
+                y: -80, autoAlpha: 0, ease: 'none',
+                scrollTrigger: {
+                  trigger: '.hero-home',
+                  start: 'top top',
+                  end: 'bottom top',
+                  scrub: 1
+                }
+              });
+            }
+          });
         }
       });
-    });
+    }
+
+    logoAnim.addEventListener('complete', revealHero);
 
     // Fallback: if Lottie fails to load, skip after 4s
-    setTimeout(function() {
-      var introEl = document.getElementById('logoIntro');
-      if (introEl && introEl.style.display !== 'none') {
-        gsap.to(introEl, {
-          autoAlpha: 0, duration: 0.6,
-          onComplete: function() {
-            introEl.style.display = 'none';
-            gsap.to('.hero_h1', { autoAlpha: 1, y: 0, duration: 1.2, ease: 'expo.out' });
-            gsap.from('.hero_h1', { y: 50, duration: 1.2, ease: 'expo.out' });
-          }
-        });
+    setTimeout(revealHero, 4000);
+
+    // ===== BELIEFS CROSSFADE (pinned scrollytelling — 2000px) =====
+    var beliefStages = gsap.utils.toArray('.beliefs_item');
+    var beliefsContainer = document.querySelector('.beliefs');
+
+    // Measure tallest stage to set container height (items are absolute-positioned)
+    var maxStageHeight = 0;
+    beliefStages.forEach(function(stage) {
+      // autoAlpha:0 keeps visibility:hidden — dimensions still measurable
+      maxStageHeight = Math.max(maxStageHeight, stage.offsetHeight);
+    });
+    beliefsContainer.style.minHeight = maxStageHeight + 'px';
+
+    // gsap.set() initial state (already done in FOUC block above)
+    // Build crossfade timeline: fade in → hold → fade out, stage 4 stays
+    var beliefsTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '.beliefs-funds',
+        pin: true,
+        anticipatePin: 1,
+        start: 'top top',
+        end: '+=2000',
+        scrub: 1
       }
-    }, 4000);
+    });
 
-    // ===== BELIEFS ACCORDION =====
-    function toggleBelief(header) {
-      var item = header.parentElement;
-      var wrapper = item.querySelector('.belief_content--wrapper');
-      var isOpen = item.classList.contains('is--open');
+    var fadeIn = 0.3, hold = 0.4, fadeOut = 0.3;
+    var stageLen = fadeIn + hold + fadeOut; // 1.0
 
-      document.querySelectorAll('.beliefs_item').forEach(function(el) {
-        el.classList.remove('is--open');
-        gsap.to(el.querySelector('.belief_content--wrapper'), { height: 0, duration: 0.4, ease: 'power2.inOut' });
-      });
+    beliefStages.forEach(function(stage, i) {
+      var start = i * stageLen;
+      var isLast = (i === beliefStages.length - 1);
 
-      if (!isOpen) {
-        item.classList.add('is--open');
-        gsap.to(wrapper, { height: 'auto', duration: 0.4, ease: 'power2.inOut' });
+      // Fade in (autoAlpha: 0,y:50 → autoAlpha: 1,y:0)
+      beliefsTl.to(stage, { autoAlpha: 1, y: 0, duration: fadeIn, ease: 'none' }, start);
+
+      if (!isLast) {
+        // Fade out (autoAlpha: 1,y:0 → autoAlpha: 0,y:-50)
+        beliefsTl.to(stage, { autoAlpha: 0, y: -50, duration: fadeOut, ease: 'none' }, start + fadeIn + hold);
+      } else {
+        // Last stage: hold visible through end of timeline
+        beliefsTl.to({}, { duration: hold + fadeOut }, start + fadeIn);
       }
-    }
+    });
 
     // ===== NAVIGATION OVERLAY =====
     document.getElementById('menuOpen').addEventListener('click', function() {
@@ -1238,41 +1212,30 @@
       });
     });
 
-    // ===== HERO SCROLL (no pin — natural scroll with parallax fade) =====
-    gsap.to('.hero_h1', {
-      y: -80,
-      autoAlpha: 0,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: '.hero-home',
-        start: 'top top',
-        end: 'bottom top',
-        scrub: true
-      }
-    });
-
+    // ===== HERO SCROLL (CSS sticky pin — parallax fade as content scrolls over) =====
+    // .hero_h1 scrub is created inside revealHero onComplete (avoids overwrite conflict)
     gsap.to('.circle-blur._01', {
       y: 120,
       ease: 'none',
-      scrollTrigger: { trigger: '.hero-home', start: 'top top', end: 'bottom top', scrub: true }
+      scrollTrigger: { trigger: '.hero-home', start: 'top top', end: 'bottom top', scrub: 1 }
     });
 
     gsap.to('.circle-blur._03', {
       y: 80,
       ease: 'none',
-      scrollTrigger: { trigger: '.hero-home', start: 'top top', end: 'bottom top', scrub: true }
+      scrollTrigger: { trigger: '.hero-home', start: 'top top', end: 'bottom top', scrub: 1 }
     });
 
     gsap.to('.circle-orbit._01', {
       y: 60,
       ease: 'none',
-      scrollTrigger: { trigger: '.hero-home', start: 'top top', end: 'bottom top', scrub: true }
+      scrollTrigger: { trigger: '.hero-home', start: 'top top', end: 'bottom top', scrub: 1 }
     });
 
     gsap.to('.circle-orbit._02', {
       y: 90,
       ease: 'none',
-      scrollTrigger: { trigger: '.hero-home', start: 'top top', end: 'bottom top', scrub: true }
+      scrollTrigger: { trigger: '.hero-home', start: 'top top', end: 'bottom top', scrub: 1 }
     });
 
     // ===== HEADER COLOR TRANSITION =====
@@ -1292,32 +1255,26 @@
     });
 
     // ===== SECTION REVEALS =====
+    gsap.set('.fade-in', { autoAlpha: 0, y: 40 });
     gsap.utils.toArray('.fade-in').forEach(function(el) {
-      gsap.from(el, {
-        y: 40, autoAlpha: 0, duration: 0.8, ease: 'power3.out',
+      gsap.to(el, {
+        y: 0, autoAlpha: 1, duration: 0.8, ease: 'power3.out',
         scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' }
       });
     });
 
+    gsap.set('.scale-in', { autoAlpha: 0, scale: 0.92 });
     gsap.utils.toArray('.scale-in').forEach(function(el) {
-      gsap.from(el, {
-        scale: 0.92, autoAlpha: 0, duration: 1.0, ease: 'power2.out',
+      gsap.to(el, {
+        scale: 1, autoAlpha: 1, duration: 1.0, ease: 'power2.out',
         scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' }
       });
-    });
-
-    ScrollTrigger.batch('.beliefs_item', {
-      start: 'top 88%',
-      onEnter: function(batch) {
-        gsap.from(batch, { y: 25, autoAlpha: 0, duration: 0.6, stagger: 0.12, ease: 'power2.out' });
-      },
-      once: true
     });
 
     ScrollTrigger.batch('.companies-logowall_item', {
       start: 'top 90%',
       onEnter: function(batch) {
-        gsap.from(batch, { y: 20, autoAlpha: 0, scale: 0.94, duration: 0.5, stagger: 0.06, ease: 'power2.out' });
+        gsap.to(batch, { y: 0, autoAlpha: 1, scale: 1, duration: 0.5, stagger: 0.06, ease: 'power2.out' });
       },
       once: true
     });
@@ -1325,7 +1282,7 @@
     ScrollTrigger.batch('.fund-card', {
       start: 'top 85%',
       onEnter: function(batch) {
-        gsap.from(batch, { y: 40, autoAlpha: 0, scale: 0.96, duration: 0.8, stagger: 0.2, ease: 'power2.out' });
+        gsap.to(batch, { y: 0, autoAlpha: 1, scale: 1, duration: 0.8, stagger: 0.2, ease: 'power2.out' });
       },
       once: true
     });
@@ -1333,9 +1290,16 @@
     ScrollTrigger.batch('.site-footer .nav-menu_item', {
       start: 'top 92%',
       onEnter: function(batch) {
-        gsap.from(batch, { y: 50, autoAlpha: 0, duration: 0.7, stagger: 0.12, ease: 'power3.out' });
+        gsap.to(batch, { y: 0, autoAlpha: 1, duration: 0.7, stagger: 0.12, ease: 'power3.out' });
       },
       once: true
+    });
+
+    // Accessibility: remove all animations for reduced-motion users
+    ScrollTrigger.matchMedia({
+      '(prefers-reduced-motion: reduce)': function() {
+        gsap.set('.invisible, .fade-in, .scale-in, .hero_h1', { clearProps: 'all', autoAlpha: 1, y: 0, scale: 1 });
+      }
     });
   </script>
 
